@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>الموردين</title><link rel="stylesheet" href="style.css"></head>
+<body onload="requireAuth();renderSuppliers()">
+<div class="header"><h1>🏭 الموردين</h1><a href="index.html" class="btn ghost">↩ رجوع</a></div>
+<div class="card"><form onsubmit="addSupplier(event)">
+<label>الاسم</label><input id="s_name" required>
+<label>الهاتف</label><input id="s_phone">
+<button class="btn">حفظ</button>
+</form></div>
+<div class="card">
+<table class="table" id="tblSuppliers"><thead><tr><th>الاسم</th><th>الهاتف</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body></html>

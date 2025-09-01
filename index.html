@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>لوحة التحكم</title>
+<link rel="stylesheet" href="style.css"></head>
+<body onload="requireAuth()">
+  <div class="header"><h1>📊 لوحة التحكم</h1><div class="spacer"></div><button class="btn ghost" onclick="logout()">🚪 خروج</button></div>
+  <div class="grid">
+    <a class="icon-tile" href="suppliers.html"><div class="emoji">🏭</div><span>الموردين</span></a>
+    <a class="icon-tile" href="customers.html"><div class="emoji">👥</div><span>العملاء</span></a>
+    <a class="icon-tile" href="stock.html"><div class="emoji">📦</div><span>المخازن</span></a>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body></html>

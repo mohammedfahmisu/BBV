@@ -1,0 +1,42 @@
+/* ========== MicroPOS Modern RTL Dark Theme ========== */
+@font-face {
+  font-family: "Tajawal";
+  src: local("Tajawal"), local("Tahoma");
+  font-display: swap;
+}
+:root{
+  --bg:#0f1115;
+  --card:#151823;
+  --muted:#1e2230;
+  --text:#e6e8ee;
+  --sub:#b7bdd2;
+  --accent:#7c5cff;
+  --accent-2:#00d4ff;
+  --danger:#ff5d5d;
+  --radius:16px;
+  --shadow:0 10px 25px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text); direction:rtl;
+  font-family:"Tajawal", Arial, sans-serif;
+}
+.container{max-width:1200px; margin:0 auto; padding:16px}
+.header{display:flex; gap:12px; align-items:center; padding:14px 16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));
+  border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); box-shadow:var(--shadow)}
+.header h1{font-size:22px; margin:0}
+.spacer{flex:1}
+.card{background:var(--card); border-radius:var(--radius); padding:16px; margin-top:16px; box-shadow:var(--shadow)}
+.grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.icon-tile{display:flex; flex-direction:column; gap:8px; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,var(--muted),#121420); padding:22px; border-radius:18px}
+.icon-tile .emoji{font-size:36px}
+.btn{background:var(--accent); color:white; border:none; border-radius:12px; padding:10px 14px; cursor:pointer}
+.btn.ghost{background:transparent; border:1px solid rgba(255,255,255,.15)}
+.table{width:100%; border-collapse:collapse}
+.table th,.table td{padding:10px; border-bottom:1px solid rgba(255,255,255,.1)}
+.toast{position:fixed; bottom:15px; left:50%; transform:translateX(-50%); background:#222; padding:8px 14px; border-radius:8px; display:none}
+.toast.show{display:block}
+@media print{.no-print{display:none}}

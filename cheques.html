@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>الشيكات - MicroPOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireAuth();renderCheques()">
+  <div class="container">
+    <div class="header">
+      <h1>💲 الشيكات</h1>
+      <div class="spacer"></div>
+      <a class="btn ghost" href="index.html">↩︎ رجوع</a>
+    </div>
+
+    <div class="card">
+      <h2>➕ إضافة شيك</h2>
+      <form class="form-grid" onsubmit="addCheque(event)">
+        <div><label>رقم الشيك</label><input id="ch_no" required></div>
+        <div><label>الاسم</label><input id="ch_name" required></div>
+        <div><label>المبلغ</label><input id="ch_amount" type="number" required></div>
+        <div><label>تاريخ الاستحقاق</label><input id="ch_date" type="date" required></div>
+        <div class="row"><button class="btn">حفظ</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>سجل الشيكات</h2>
+      <table class="table" id="tblCheques">
+        <thead><tr><th>رقم</th><th>الاسم</th><th>المبلغ</th><th>التاريخ</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

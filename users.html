@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>المستخدمين - MicroPOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireAuth();renderUsers()">
+  <div class="container">
+    <div class="header">
+      <h1>👤 إدارة المستخدمين</h1>
+      <div class="spacer"></div>
+      <a class="btn ghost" href="index.html">↩︎ رجوع</a>
+    </div>
+
+    <div class="card">
+      <h2>➕ إضافة مستخدم</h2>
+      <form class="form-grid" onsubmit="addUser(event)">
+        <div><label>الاسم</label><input id="u_name" required></div>
+        <div>
+          <label>الدور</label>
+          <select id="u_role">
+            <option>مدير</option>
+            <option>محاسب</option>
+            <option>بائع</option>
+          </select>
+        </div>
+        <div class="row"><button class="btn">حفظ</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>قائمة المستخدمين</h2>
+      <table class="table" id="tblUsers">
+        <thead><tr><th>الاسم</th><th>الدور</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

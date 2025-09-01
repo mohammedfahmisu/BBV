@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>الدفعات - MicroPOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireAuth();renderPayments()">
+  <div class="container">
+    <div class="header">
+      <h1>💳 إدارة الدفعات</h1>
+      <div class="spacer"></div>
+      <a class="btn ghost" href="index.html">↩︎ رجوع</a>
+    </div>
+
+    <div class="card">
+      <h2>➕ إضافة دفعة</h2>
+      <form class="form-grid" onsubmit="addPayment(event)">
+        <div>
+          <label>النوع</label>
+          <select id="pay_type">
+            <option value="تحصيل من عميل">تحصيل من عميل</option>
+            <option value="دفع لمورد">دفع لمورد</option>
+          </select>
+        </div>
+        <div><label>الاسم</label><input id="pay_name" required></div>
+        <div><label>المبلغ</label><input id="pay_amount" type="number" required></div>
+        <div class="row"><button class="btn">حفظ</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>سجل الدفعات</h2>
+      <table class="table" id="tblPayments">
+        <thead><tr><th>النوع</th><th>الاسم</th><th>المبلغ</th><th>التاريخ</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

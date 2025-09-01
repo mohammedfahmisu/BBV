@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>فواتير المبيعات - MicroPOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireAuth();fillCustomersSelect();renderSales()">
+  <div class="container">
+    <div class="header">
+      <h1>💰 فواتير المبيعات</h1>
+      <div class="spacer"></div>
+      <a class="btn ghost" href="index.html">↩︎ رجوع</a>
+    </div>
+
+    <div class="card">
+      <h2>➕ فاتورة بيع</h2>
+      <form class="form-grid" onsubmit="addSale(event)">
+        <div><label>العميل</label><select id="s_customer"></select></div>
+        <div><label>الصنف</label><input id="s_item" required></div>
+        <div><label>الكمية</label><input id="s_qty" type="number" required></div>
+        <div><label>السعر</label><input id="s_price" type="number" required></div>
+        <div class="row"><button class="btn">حفظ</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>سجل المبيعات</h2>
+      <table class="table" id="tblSales">
+        <thead><tr><th>العميل</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th>التاريخ</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
